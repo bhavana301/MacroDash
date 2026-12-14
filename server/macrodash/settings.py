@@ -13,13 +13,12 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-your-secret-key-here-change-in-production'
+from .runtime_config import load_config
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ['*', '.macrodash.xyz']
+_runtime = load_config(os.environ)
+SECRET_KEY = _runtime.secret_key
+DEBUG = _runtime.debug
+ALLOWED_HOSTS = list(_runtime.hosts)
 
 # Application definition
 INSTALLED_APPS = [
@@ -227,21 +226,10 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 # CORS settings
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5137",
-    "http://127.0.0.1:5137",
-    "https://macrodash.xyz",
-    "https://www.macrodash.xyz"
-]
-
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://macrodash.xyz",
-    "https://www.macrodash.xyz",
-]
+CORS_ALLOWED_ORIGINS = list(_runtime.origins)
+CSRF_TRUSTED_ORIGINS = list(_runtime.origins)
 
 # Email Configuration for Price Alerts
 EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')

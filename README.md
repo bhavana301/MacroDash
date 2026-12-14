@@ -16,6 +16,10 @@ Team Members: Bhavana Peruri, Callum Cooper Nissen, Hariharan Loganathan, Pratyu
 
 
 
+## Engineering verification
+
+See [runtime configuration and regression checks](docs/runtime-configuration.md) for local and production settings, security boundaries and a provider-independent test command.
+
 ## Features
 
 ### Stock Market Analytics
