@@ -6,6 +6,14 @@ A comprehensive financial analytics dashboard integrating macroeconomic indicato
 
 Team Members: Bhavana Peruri, Callum Cooper Nissen, Hariharan Loganathan, Pratyush Chatterjee, Taaha Bin Mohsin
 
+## My part (Bhavana Peruri)
+
+- **API test suite:** unit tests for the auth, admin, crypto and economic-data endpoints of the Django REST API (97 tests passing), plus Swagger/OpenAPI documentation.
+- **MongoDB Atlas integration:** caching and user activity tracking.
+- **Frontend:** fixed the TypeScript build errors and reworked the market-list components and branding.
+
+This is my copy of the team repository; the original is [MacroDashTeam/MacroDash](https://github.com/MacroDashTeam/MacroDash).
+
 ### Deployment
 
 | Target | Status | Action|
